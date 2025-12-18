@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trusted Plumbing Services | 24x7 Emergency</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body {
+      background: linear-gradient(180deg, #f1f5f9, #ffffff);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; }
+
+    /* ===== LOADER ===== */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #0ea5e9, #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      color: white;
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952') center/cover no-repeat;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(2,6,23,0.65);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 10%;
+    }
+    .hero-text h1 {
+      font-size: 4rem;
+      color: white;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .hero-text p {
+      margin-top: 1rem;
+      color: #cbd5f5;
+      font-size: 1.2rem;
+      max-width: 600px;
+    }
+    .hero-buttons {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1.2rem;
+    }
+    .btn {
+      padding: 1rem 2.2rem;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      transition: all .3s ease;
+    }
+    .btn-call { background: #2563eb; color: white; }
+    .btn-call:hover { transform: scale(1.1); }
+    .btn-wa { border: 2px solid #22c55e; color: #22c55e; }
+    .btn-wa:hover { background: #22c55e; color: black; }
+
+    /* ===== TRUST ===== */
+    .trust {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+    .trust div {
+      background: rgba(255,255,255,0.1);
+      padding: 1rem;
+      border-radius: 16px;
+      color: white;
+      backdrop-filter: blur(10px);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* ===== SECTION ===== */
+    section { padding: 6rem 10%; }
+    h2 { font-size: 2.8rem; text-align: center; margin-bottom: 3rem; }
+
+    /* ===== SERVICES ===== */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap: 2rem;
+    }
+    .service {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+      padding: 2rem;
+      transition: transform .4s ease;
+    }
+    .service:hover { transform: translateY(-15px); }
+    .service i { font-size: 2.5rem; color: #2563eb; }
+    .service h3 { margin-top: 1rem; font-size: 1.4rem; }
+    .service p { margin: .6rem 0 1.2rem; color: #475569; }
+
+    /* ===== CTA BAR ===== */
+    .sticky {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 1rem;
+      z-index: 50;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #020617;
+      color: #94a3b8;
+      padding: 3rem 10%;
+      text-align: center;
+    }
+
+    @media(max-width:768px){
+      .hero-text h1 { font-size: 2.8rem; }
+      section { padding: 4rem 6%; }
+    }
+  
+
+    /* ===== EXTREME ANIMATIONS ===== */
+    .parallax {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1604937455095-ef2fe3d46f6f') center/cover no-repeat;
+      transform: scale(1.2);
+      z-index: 1;
+      animation: slowZoom 20s infinite alternate ease-in-out;
+    }
+
+    @keyframes slowZoom {
+      from { transform: scale(1.1); }
+      to { transform: scale(1.3); }
+    }
+
+    .hero-content { position: relative; z-index: 3; }
+
+    /* Floating plumber card */
+    .plumber-card {
+      margin-top: 3rem;
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(14px);
+      padding: 1.5rem 2rem;
+      border-radius: 24px;
+      color: white;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.3);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* COUNTERS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+    .stat {
+      background: linear-gradient(145deg,#0f172a,#020617);
+      color: white;
+      padding: 2.5rem;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 40px 70px rgba(0,0,0,0.4);
+      transform-style: preserve-3d;
+      transition: transform .4s ease;
+    }
+    .stat:hover { transform: rotateX(8deg) rotateY(-8deg) scale(1.05); }
+    .stat h3 { font-size: 3rem; color: #38bdf8; }
+    .stat p { margin-top: .5rem; color: #cbd5e1; }
+
+    /* Water ripple CTA */
+    .ripple {
+      position: relative;
+      overflow: hidden;
+    }
+    .ripple::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,.4), transparent 60%);
+      opacity: 0;
+      transition: opacity .4s;
+    }
+    .ripple:hover::after { opacity: 1; }
+
+  </style>
+</head>
+<body>
+
+<div id="loader">Loading Premium Experience…</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="parallax"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>Trusted Plumbing Services</h1>
+      <p>Fast, Reliable & Affordable • 24×7 Emergency Plumbing for Local Homes & Businesses</p>
+      <div class="hero-buttons">
+        <a href="tel:+919999999999" class="btn btn-call ripple">Call Now</a>
+        <a href="https://wa.me/919999999999?text=Hi%20I%20need%20plumbing%20service" class="btn btn-wa">WhatsApp Booking</a>
+      </div>
+      <div class="plumber-card">👨‍🔧 Real Professional Plumber at Work<br>Trusted Local Expert</div>
+      <div class="trust">
+        <div>✔ 24×7 Service</div>
+        <div>✔ Experienced Plumber</div>
+        <div>✔ Fast Response</div>
+        <div>✔ Pay After Service</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section>
+  <div class="stats">
+    <div class="stat"><h3 class="count" data-target="1200">0</h3><p>Happy Customers</p></div>
+    <div class="stat"><h3 class="count" data-target="15">0</h3><p>Years Experience</p></div>
+    <div class="stat"><h3 class="count" data-target="24">0</h3><p>Hour Availability</p></div>
+    <div class="stat"><h3 class="count" data-target="98">0</h3><p>% Success Rate</p></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section>
+  <h2>Our Plumbing Services</h2>
+  <div class="services">
+    <div class="service"><i class="fa-solid fa-faucet"></i><h3>Tap Repair</h3><p>Fix leaks & broken taps instantly.</p></div>
+    <div class="service"><i class="fa-solid fa-toilet"></i><h3>Bathroom Plumbing</h3><p>Toilet, shower & fittings repair.</p></div>
+    <div class="service"><i class="fa-solid fa-water"></i><h3>Pipe Leakage</h3><p>Hidden & visible pipe leak repair.</p></div>
+    <div class="service"><i class="fa-solid fa-bolt"></i><h3>Emergency Service</h3><p>Urgent plumbing anytime, anywhere.</p></div>
+  </div>
+</section>
+
+<!-- STICKY CTA -->
+<div class="sticky">
+  <a href="tel:+919999999999" class="btn btn-call ripple">Call</a>
+  <a href="https://wa.me/919999999999?text=Hi%20I%20need%20plumbing%20service" class="btn btn-wa">WhatsApp</a>
+</div>
+
+<footer>
+  <p>Demo Plumbing Business • Serving Local Area</p>
+  <p>© 2025 Plumbing Services Demo</p>
+</footer>
+
+<script>
+
+// COUNTER ANIMATION
+const counters = document.querySelectorAll('.count');
+counters.forEach(counter => {
+  const update = () => {
+    const target = +counter.dataset.target;
+    const current = +counter.innerText;
+    const inc = target / 100;
+    if(current < target){
+      counter.innerText = Math.ceil(current + inc);
+      requestAnimationFrame(update);
+    } else {
+      counter.innerText = target;
+    }
+  }
+  update();
+});
+
+  window.onload = () => {
+    gsap.to('#loader', { opacity: 0, duration: 1, delay: 1, onComplete: ()=>loader.remove() })
+  }
+</script>
+
+</body>
+</html>
